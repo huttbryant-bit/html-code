@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Cinta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8c8dc, #e2b2d6);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+                
+        .container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #d64b7c;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+                
+        p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+                
+        button {
+            background-color: #d64b7c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+        
+        button:hover {
+            background-color: #c13a6d;
+            transform: translateY(-2px);
+        }
+                
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .active {
+            display: block;
+        }
+                
+        .celebration {
+            background-color: #ffebf3;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+                
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            p {
+                font-size: 16px;
+            }
+            
+            button {
+                padding: 10px 20px;
+                min-width: 100px;
+            }
+             }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Halaman 1: Sapaan -->
+        <div id="page1" class="page active">
+            <h1>Halo! 💖</h1>
+            <p>Gimana kabarnya?</p>
+            <div class="button-group">
+                <button onclick="navigateToPage(2)">Baik</button>
+                <button onclick="navigateToPage(2)">Tidak</button>
+            </div>
+        </div>
+                
+        <!-- Halaman 2: Pertanyaan -->
+        <div id="page2" class="page">
+            <h1>Pertanyaan Penting! 🥰</h1>
+            <p>Kamu sadar ga dirimu itu cantik banget loh?</p>
+            <div class="button-group">
+                <button onclick="showCelebration()">Ya aku sadar</button>
+                <button disabled>Tidak aku ga sadar</button>
+            </div>
+        </div>
+        
+        <!-- Halaman 3: Pilihan "Ya" -->
+        <div id="page3" class="page">
+             <h1>Yey! 🎉</h1>
+            <div class="celebration">
+                <p>Akhirnya kamu sadar dirimu cantik! Semangat jalani harinya ya cantik! 💕</p>
+            </div>
+            <div class="button-group" style="margin-top: 30px;">
+                <button onclick="resetToFirstPage()">Mulai Lagi</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function navigateToPage(pageNumber) {
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+                        
+            // Tampilkan halaman yang diminta
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+        
+        function showCelebration() {
+            navigateToPage(3);
+        }
+        
+        function resetToFirstPage() {
+            navigateToPage(1);
+        }
+    </script>
+</body>
+</html>
